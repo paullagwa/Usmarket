@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FLX US Live Price Widget</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #0A0A0A;
+    margin: 0;
+    padding: 20px;
+    color: #fff;
+  }
+
+  .flx-widget {
+    width: 100%;
+    max-width: 420px;
+    margin: auto;
+    background: #111;
+    padding: 20px;
+    border-radius: 14px;
+    border: 1px solid #444;
+  }
+
+  .flx-header {
+    font-size: 22px;
+    font-weight: bold;
+    background: linear-gradient(90deg,#C127C5,#FF477E,#FFB02E);
+    -webkit-background-clip: text;
+    color: transparent;
+    margin-bottom: 10px;
+  }
+
+  #price-box {
+    font-size: 40px;
+    font-weight: bold;
+    margin-top: 10px;
+  }
+
+  .label {
+    font-size: 14px;
+    color: #aaa;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px;
+    background: #000;
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    background: linear-gradient(90deg,#C127C5,#FF477E,#FFB02E);
+    border: none;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    opacity: 0.9;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="flx-widget">
+  <div class="flx-header">FLX — US Stocks Live Price</div>
+
+  <label class="label">Enter US Ticker (Example: AAPL, TSLA, NVDA)</label>
+  <input id="ticker" placeholder="Ticker e.g. AAPL, TSLA">
+
+  <button onclick="loadPrice()">Get Live Price</button>
+
+  <div id="price-box"></div>
+</div>
+
+<script>
+async function loadPrice() {
+  const ticker = document.getElementById("ticker").value.toUpperCase();
+  if (!ticker) return;
+
+  const apiKey = "6d9396cf784540868a1f2342b22689b7";
+
+  const url = `https://api.twelvedata.com/price?symbol=${ticker}&apikey=${apiKey}`;
+
+  const response = await fetch(url);
+  const data = await response.json();
+
+  if (data && data.price) {
+    document.getElementById("price-box").innerHTML =
+      `<span>${ticker}</span><br><span style="font-size:42px;">$${data.price}</span>`;
+  } else {
+    document.getElementById("price-box").innerHTML = "Invalid ticker or API limit reached.";
+  }
+}
+</script>
+
+</body>
+</html>
